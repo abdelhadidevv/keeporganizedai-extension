@@ -12,6 +12,9 @@ export async function pairProfile(): Promise<void> {
     'com.keeporganizedai.pairing',
     { v: 1, type: 'pair' }
   );
+  // Chrome may report a native-messaging failure on lastError instead of rejecting.
+  const lastError = (chrome.runtime as { lastError?: { message?: string } }).lastError;
+  if (lastError?.message) throw new Error(lastError.message);
   const parsed = response.safeParse(reply);
   if (!parsed.success) throw new Error('Invalid pairing response.');
   const { port, secret } = parsed.data;

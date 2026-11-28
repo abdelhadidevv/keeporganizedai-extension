@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { VERSION } from '@/utils/constants';
 import { McpStatus } from '@/components/McpStatus';
 import { AIProviderSection } from './Sections/AIProviderSection';
+import { McpSection } from './Sections/McpSection';
 import { LanguageSection } from './Sections/LanguageSection';
 import { ThemeSection } from './Sections/ThemeSection';
 import { ImportExportSection } from './Sections/ImportExportSection';
@@ -41,6 +42,7 @@ export function SettingsScreen({ onBack }: SettingsScreenProps) {
 
       <main className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
         <AIProviderSection isLoading={isLoading} />
+        <McpSection />
         <ThemeSection />
         <LanguageSection />
         <ImportExportSection />

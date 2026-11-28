@@ -113,6 +113,16 @@
       "aria_label": "Current theme: {{theme}}. Click to change.",
       "current": "Current: {{theme}}"
     },
+    "mcp": {
+      "heading": "AI Integrations · MCP",
+      "pair": "Pair this profile",
+      "revoke": "Revoke pairing",
+      "writes_label": "Allow writes",
+      "writes_aria_label": "Allow the MCP client to modify bookmarks",
+      "description_unpaired": "Pair this browser profile with a local MCP client. Pairing grants read-only access.",
+      "description_paired": "Read-only until you allow writes. Changes still require a verified backup.",
+      "error": "Pairing failed. Run the CLI setup and try again."
+    },
     "import_export": {
       "heading": "Import && Export",
       "export_bookmarks": "Export Bookmarks",

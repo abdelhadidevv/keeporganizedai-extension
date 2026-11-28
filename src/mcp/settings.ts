@@ -12,6 +12,23 @@ export const settingsSchema = z.strictObject({
   automaticMoves: z.boolean().optional(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
+
+export async function readMcpSettings(): Promise<Settings | undefined> {
+  const stored = await chrome.storage.local.get(SETTINGS);
+  const parsed = settingsSchema.safeParse(stored[SETTINGS]);
+  return parsed.success ? parsed.data : undefined;
+}
+
+export async function setMcpWrites(writes: boolean): Promise<void> {
+  const current = await readMcpSettings();
+  if (!current) throw Error('Pair this profile first.');
+  await chrome.storage.local.set({ [SETTINGS]: { ...current, writes } });
+}
+
+export async function disableMcpPairing(): Promise<void> {
+  await chrome.storage.local.remove(SETTINGS);
+}
+
 export interface Session {
   active: () => boolean;
   writes: boolean;
