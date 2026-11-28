@@ -1,3 +1,5 @@
+import '@/mcp/worker';
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log('KeepOrganizedAI extension installed');
 });
@@ -6,7 +8,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type === 'PING') {
     sendResponse({ status: 'pong' });
   }
-  return true;
+  return false;
 });
 
 chrome.sidePanel

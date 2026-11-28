@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import { BookmarkNode, LockType } from '@/types';
 import { getBookmarkTree } from '@/services/bookmarks';
 import { lockStateService } from '@/services/lockState';
+import { REFRESH_BOOKMARKS } from '@/mcp/refresh';
 
 interface UseMainScreenReturn {
   folders: BookmarkNode[];
@@ -157,6 +158,16 @@ export function useMainScreen(): UseMainScreenReturn {
 
   useEffect(() => {
     loadBookmarks();
+  }, [loadBookmarks]);
+
+  useEffect(() => {
+    const handleRefresh = (message: { type?: string }) => {
+      if (message.type === REFRESH_BOOKMARKS) {
+        loadBookmarks().catch(() => {});
+      }
+    };
+    chrome.runtime.onMessage.addListener(handleRefresh);
+    return () => chrome.runtime.onMessage.removeListener(handleRefresh);
   }, [loadBookmarks]);
 
   const toggleExpanded = useCallback((id: string) => {

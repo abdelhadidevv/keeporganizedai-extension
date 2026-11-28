@@ -4,6 +4,7 @@ import { Button } from '@/components/ui';
 import { useSettings } from '@/hooks/useSettings';
 import { cn } from '@/lib/utils';
 import { VERSION } from '@/utils/constants';
+import { McpStatus } from '@/components/McpStatus';
 import { AIProviderSection } from './Sections/AIProviderSection';
 import { LanguageSection } from './Sections/LanguageSection';
 import { ThemeSection } from './Sections/ThemeSection';
@@ -35,6 +36,7 @@ export function SettingsScreen({ onBack }: SettingsScreenProps) {
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h1 className="text-xl font-semibold">{t('settings.title')}</h1>
+        <McpStatus className="ms-auto" />
       </header>
 
       <main className="flex-1 overflow-y-auto px-4 py-4 space-y-6">

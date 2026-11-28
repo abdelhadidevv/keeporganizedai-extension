@@ -44,9 +44,10 @@ function App() {
   };
 
   return (
-    <div className="relative overflow-hidden h-screen">
-      <AnimatePresence mode="wait">
-        {currentScreen === 'main' && (
+    <div className="flex h-screen flex-col">
+      <div className="relative flex-1 overflow-hidden">
+        <AnimatePresence mode="wait">
+          {currentScreen === 'main' && (
           <motion.div
             key="main"
             initial={{ x: 0 }}
@@ -60,9 +61,9 @@ function App() {
               onSettingsClick={handleSettingsClick}
             />
           </motion.div>
-        )}
+          )}
 
-        {currentScreen === 'settings' && (
+          {currentScreen === 'settings' && (
           <motion.div
             key="settings"
             initial={{ opacity: 0 }}
@@ -73,9 +74,9 @@ function App() {
           >
             <SettingsScreen onBack={handleBackToMain} />
           </motion.div>
-        )}
+          )}
 
-        {currentScreen === 'wizard' && (
+          {currentScreen === 'wizard' && (
           <motion.div
             key="wizard"
             initial={{ opacity: 0 }}
@@ -86,8 +87,9 @@ function App() {
           >
             <StepWizard onComplete={handleWizardComplete} onCancel={handleWizardCancel} />
           </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
       <Toaster />
     </div>
   );

@@ -59,6 +59,11 @@ module.exports = {
       },
     },
     {
+      files: ['src/mcp/*.test.ts'],
+      // Test files are deliberately excluded from the production TypeScript project.
+      parserOptions: { project: false },
+    },
+    {
       files: ['*.test.ts', '*.test.tsx', 'src/test/**/*.ts'],
       rules: {
         'import/no-extraneous-dependencies': 'off',
