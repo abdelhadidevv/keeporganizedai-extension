@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Settings, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  Settings, RotateCcw, ChevronDown, ChevronUp
+} from 'lucide-react';
 import { useMainScreen } from '@/hooks/useMainScreen';
 import { Search } from '@/components/Search';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
-import { VERSION } from '@/utils/constants';
+import { McpStatus } from '@/components/McpStatus';
 import { Header } from './Header';
 import { FolderList } from './FolderList';
 
@@ -128,9 +130,7 @@ export function MainScreen({ onAutoOrganizeClick, onSettingsClick }: MainScreenP
           'bg-muted/5'
         )}
       >
-        <span className="text-xs text-muted-foreground">
-          {t('main_screen.footer_version', { version: VERSION })}
-        </span>
+        <McpStatus />
         <Button variant="ghost" size="sm" onClick={onSettingsClick}>
           <Settings className="w-4 h-4 me-1" />
           {t('main_screen.settings_button')}
